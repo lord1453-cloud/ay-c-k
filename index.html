@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Günaydın! 🌸🐻</title>
+    <style>
+        :root {
+            --sky-top: #2d1b4e;
+            --sky-mid: #7b5ea7;
+            --sky-bottom: #f7c5a0;
+            --bear-brown: #8B6914;
+            --bear-dark: #6B4F10;
+            --bear-light: #C49A6C;
+            --bear-inner: #E8C9A0;
+            --flower-pink: #FF8FAB;
+            --flower-center: #FFD700;
+            --leaf-green: #5B8C3E;
+            --speech-bg: #FFF8F0;
+            --text-color: #5B3A1E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 35%, var(--sky-bottom) 70%, #FFE8D6 100%);
+            font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 3s ease;
+        }
+
+        body.awake {
+            background: linear-gradient(180deg, #6BB5E8 0%, #A8D8F0 40%, #F7D794 75%, #FFE8D6 100%);
+        }
+
+        .scene {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            height: 100vh;
+            max-height: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 20px;
+        }
+
+        /* === SUN === */
+        .sun {
+            position: absolute;
+            top: 12%;
+            right: 12%;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FFF9C4 20%, #FFE082 50%, #FFD54F 80%);
+            box-shadow: 0 0 60px 30px rgba(255, 213, 79, 0.5), 0 0 120px 60px rgba(255, 213, 79, 0.3);
+            opacity: 0;
+            transform: translateY(40px) scale(0.6);
+            animation: sunRise 5s ease-out 0.8s forwards;
+            z-index: 1;
+        }
+        @keyframes sunRise {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.6);
+            }
+            40% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .sun::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 200, 0.5) 0%, transparent 70%);
+            animation: sunGlow 4s ease-in-out infinite alternate 2s;
+        }
+        @keyframes sunGlow {
+            0% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1.3);
+                opacity: 0.4;
+            }
+        }
+
+        /* === CLOUDS === */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 100px;
+            opacity: 0;
+            z-index: 2;
+            animation: cloudFloat 8s ease-in-out infinite, cloudAppear 4s ease-out forwards;
+        }
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+        .cloud::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 15px;
+        }
+        .cloud::after {
+            width: 80px;
+            height: 80px;
+            top: -40px;
+            left: 50px;
+        }
+        .cloud-1 {
+            width: 120px;
+            height: 40px;
+            top: 15%;
+            left: 8%;
+            animation-delay: 0s, 1.5s;
+        }
+        .cloud-2 {
+            width: 100px;
+            height: 35px;
+            top: 28%;
+            left: 55%;
+            animation-delay: 0s, 2.5s;
+            transform: scale(0.8);
+        }
+        .cloud-3 {
+            width: 140px;
+            height: 45px;
+            top: 8%;
+            left: 35%;
+            animation-delay: 0s, 3.5s;
+            transform: scale(0.6);
+        }
+        @keyframes cloudAppear {
+            0% {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            100% {
+                opacity: 0.7;
+                transform: translateX(0);
+            }
+        }
+        @keyframes cloudFloat {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(20px);
+            }
+        }
+
+        /* === GROUND / HILL === */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: -5%;
+            width: 110%;
+            height: 120px;
+            background: linear-gradient(180deg, #6B9E4A 0%, #4E7A32 50%, #3D5F28 100%);
+            border-radius: 50% 50% 0 0 / 80% 80% 0 0;
+            z-index: 3;
+        }
+        .ground::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 10%;
+            width: 80%;
+            height: 30px;
+            background: radial-gradient(ellipse, #8CC63F 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .grass-tuft {
+            position: absolute;
+            bottom: 110px;
+            width: 8px;
+            height: 20px;
+            border-radius: 50% 50% 0 0;
+            background: #7CB342;
+            z-index: 4;
+            transform-origin: bottom center;
+            animation: grassSway 3s ease-in-out infinite;
+        }
+        .grass-tuft::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -3px;
+            width: 14px;
+            height: 12px;
+            background: #8CC63F;
+            border-radius: 50% 50% 0 0;
+        }
+        .grass-1 {
+            left: 15%;
+            animation-delay: 0s;
+        }
+        .grass-2 {
+            left: 30%;
+            animation-delay: 0.6s;
+            transform: scale(0.8);
+        }
+        .grass-3 {
+            left: 68%;
+            animation-delay: 1.2s;
+            transform: scale(1.1);
+        }
+        .grass-4 {
+            left: 82%;
+            animation-delay: 0.3s;
+            transform: scale(0.7);
+        }
+        @keyframes grassSway {
+            0%,
+            100% {
+                transform: rotate(-3deg);
+            }
+            50% {
+                transform: rotate(3deg);
+            }
+        }
+
+        /* === BEAR SVG === */
+        .bear-container {
+            position: relative;
+            z-index: 5;
+            width: 320px;
+            height: 380px;
+            animation: bearBob 4s ease-in-out infinite 2s;
+        }
+        @keyframes bearBob {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+        .bear-container svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        /* Bear parts animations */
+        .bear-eyes-closed {
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        .bear-eyes-open {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .bear-container.awake .bear-eyes-closed {
+            opacity: 0;
+        }
+        .bear-container.awake .bear-eyes-open {
+            opacity: 1;
+        }
+
+        .bear-mouth-sleep {
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+        .bear-mouth-awake {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .bear-container.awake .bear-mouth-sleep {
+            opacity: 0;
+        }
+        .bear-container.awake .bear-mouth-awake {
+            opacity: 1;
+        }
+
+        /* Arm with flower */
+        .bear-arm {
+            transform-origin: 290px 300px;
+            transform: rotate(35deg) translateX(-40px);
+            transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .bear-container.awake .bear-arm {
+            transform: rotate(10deg) translateX(-20px);
+        }
+
+        /* Zzz text */
+        .zzz {
+            position: absolute;
+            top: 15%;
+            left: 55%;
+            font-size: 28px;
+            font-weight: bold;
+            color: #FFF;
+            opacity: 0;
+            z-index: 6;
+            animation: zzzFloat 2.5s ease-out infinite, zzzFade 0.3s ease-out forwards;
+            animation-delay: 0s, 3.8s;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .zzz:nth-child(2) {
+            top: 8%;
+            left: 62%;
+            font-size: 22px;
+            animation-delay: 0.5s, 3.8s;
+        }
+        .zzz:nth-child(3) {
+            top: 18%;
+            left: 48%;
+            font-size: 18px;
+            animation-delay: 1s, 3.8s;
+        }
+        @keyframes zzzFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0.5);
+            }
+            30% {
+                opacity: 0.9;
+                transform: translateY(-15px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-40px) scale(1.2);
+            }
+        }
+        @keyframes zzzFade {
+            0% {
+                opacity: 0.5;
+            }
+            100% {
+                opacity: 0;
+                display: none;
+            }
+        }
+
+        /* === SPEECH BUBBLE === */
+        .speech-bubble {
+            position: absolute;
+            top: 5%;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            background: var(--speech-bg);
+            color: var(--text-color);
+            padding: 18px 30px;
+            border-radius: 30px 30px 30px 8px;
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            z-index: 10;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15), 0 2px 0 rgba(0, 0, 0, 0.05) inset;
+            white-space: nowrap;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-origin: bottom left;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 30px;
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 20px solid var(--speech-bg);
+            transform: rotate(-10deg);
+        }
+        .speech-bubble.show {
+            transform: translateX(-50%) scale(1);
+        }
+        .speech-bubble .flower-emoji {
+            display: inline-block;
+            font-size: 30px;
+            animation: flowerEmojiWiggle 1.5s ease-in-out infinite 1s;
+        }
+        @keyframes flowerEmojiWiggle {
+            0%,
+            100% {
+                transform: rotate(-10deg);
+            }
+            50% {
+                transform: rotate(10deg);
+            }
+        }
+
+        /* === SPARKLES === */
+        .sparkle {
+            position: absolute;
+            font-size: 20px;
+            z-index: 8;
+            opacity: 0;
+            pointer-events: none;
+            animation: sparkleBurst 2s ease-out infinite;
+        }
+        .sparkle-1 {
+            top: 45%;
+            left: 30%;
+            animation-delay: 5.8s;
+        }
+        .sparkle-2 {
+            top: 35%;
+            left: 65%;
+            animation-delay: 6.2s;
+            font-size: 24px;
+        }
+        .sparkle-3 {
+            top: 50%;
+            left: 55%;
+            animation-delay: 6.5s;
+            font-size: 16px;
+        }
+        .sparkle-4 {
+            top: 30%;
+            left: 40%;
+            animation-delay: 7s;
+            font-size: 22px;
+        }
+        .sparkle-5 {
+            top: 42%;
+            left: 72%;
+            animation-delay: 6.8s;
+            font-size: 18px;
+        }
+        @keyframes sparkleBurst {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            30% {
+                opacity: 1;
+                transform: scale(1.5) rotate(45deg);
+            }
+            70% {
+                opacity: 0.8;
+                transform: scale(1) rotate(90deg);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(0) rotate(135deg);
+            }
+        }
+
+        /* === BUTTERFLY === */
+        .butterfly {
+            position: absolute;
+            z-index: 9;
+            font-size: 26px;
+            opacity: 0;
+            animation: butterflyFly 6s ease-in-out infinite 7s, butterflyAppear 1s ease-out forwards 7s;
+            pointer-events: none;
+        }
+        .butterfly-1 {
+            top: 20%;
+            left: 15%;
+            animation-delay: 7s, 7s;
+        }
+        @keyframes butterflyAppear {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) scale(0);
+            }
+            100% {
+                opacity: 0.9;
+                transform: translate(0, 0) scale(1);
+            }
+        }
+        @keyframes butterflyFly {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            20% {
+                transform: translate(80px, -40px) rotate(15deg);
+            }
+            40% {
+                transform: translate(160px, 10px) rotate(-10deg);
+            }
+            60% {
+                transform: translate(100px, -60px) rotate(8deg);
+            }
+            80% {
+                transform: translate(40px, -20px) rotate(-5deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+
+        /* === REPLAY BUTTON === */
+        .replay-btn {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            z-index: 20;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: replayAppear 1s ease-out forwards 8s;
+        }
+        .replay-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        .replay-btn:active {
+            transform: scale(0.95);
+        }
+        @keyframes replayAppear {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 480px) {
+            .bear-container {
+                width: 240px;
+                height: 290px;
+            }
+            .speech-bubble {
+                font-size: 22px;
+                padding: 12px 20px;
+                top: 8%;
+                border-radius: 22px 22px 22px 6px;
+            }
+            .speech-bubble .flower-emoji {
+                font-size: 20px;
+            }
+            .sun {
+                width: 55px;
+                height: 55px;
+                right: 8%;
+                top: 15%;
+            }
+            .zzz {
+                font-size: 20px;
+            }
+            .replay-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+        @media (max-width: 360px) {
+            .bear-container {
+                width: 200px;
+                height: 240px;
+            }
+            .speech-bubble {
+                font-size: 18px;
+                padding: 10px 16px;
+            }
+        }
+    </style>
+</head>
+<body class="awake">
+
+    <div class="scene" id="scene">
+        <!-- Sun -->
+        <div class="sun"></div>
+
+        <!-- Clouds -->
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+
+        <!-- Ground -->
+        <div class="ground"></div>
+        <div class="grass-tuft grass-1"></div>
+        <div class="grass-tuft grass-2"></div>
+        <div class="grass-tuft grass-3"></div>
+        <div class="grass-tuft grass-4"></div>
+
+        <!-- Zzz -->
+        <div class="zzz">z</div>
+        <div class="zzz">z</div>
+        <div class="zzz">Z</div>
+
+        <!-- Sparkles -->
+        <div class="sparkle sparkle-1">✨</div>
+        <div class="sparkle sparkle-2">🌟</div>
+        <div class="sparkle sparkle-3">✨</div>
+        <div class="sparkle sparkle-4">💫</div>
+        <div class="sparkle sparkle-5">⭐</div>
+
+        <!-- Butterfly -->
+        <div class="butterfly butterfly-1">🦋</div>
+
+        <!-- Speech Bubble -->
+        <div class="speech-bubble" id="speechBubble">
+            <span>Günaydın!</span> <span class="flower-emoji">🌸</span>
+        </div>
+
+        <!-- Bear -->
+        <div class="bear-container" id="bearContainer">
+            <svg viewBox="0 0 360 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Shadow under bear -->
+                <ellipse cx="180" cy="385" rx="90" ry="16" fill="rgba(0,0,0,0.15)" id="bearShadow">
+                    <animate attributeName="rx" values="90;95;90" dur="4s" repeatCount="indefinite" begin="2s" />
+                    <animate attributeName="opacity" values="0.15;0.2;0.15" dur="4s" repeatCount="indefinite" begin="2s" />
+                </ellipse>
+
+                <!-- BEAR BODY -->
+                <ellipse cx="180" cy="320" rx="85" ry="95" fill="#8B6914" stroke="#6B4F10" stroke-width="3" />
+                <!-- Belly patch -->
+                <ellipse cx="180" cy="340" rx="45" ry="50" fill="#C49A6C" opacity="0.6" />
+
+                <!-- BEAR HEAD (behind body slightly) -->
+                <circle cx="180" cy="185" r="78" fill="#8B6914" stroke="#6B4F10" stroke-width="3" />
+
+                <!-- EARS -->
+                <circle cx="115" cy="115" r="32" fill="#8B6914" stroke="#6B4F10" stroke-width="3" />
+                <circle cx="245" cy="115" r="32" fill="#8B6914" stroke="#6B4F10" stroke-width="3" />
+                <!-- Inner ears -->
+                <circle cx="115" cy="115" r="18" fill="#D4A574" />
+                <circle cx="245" cy="115" r="18" fill="#D4A574" />
+
+                <!-- MUZZLE -->
+                <ellipse cx="180" cy="210" rx="48" ry="38" fill="#C49A6C" stroke="#6B4F10" stroke-width="2.5" />
+
+                <!-- NOSE -->
+                <ellipse cx="180" cy="195" rx="16" ry="12" fill="#3D2B1F" stroke="#2A1A0E" stroke-width="2" />
+                <!-- Nose highlight -->
+                <ellipse cx="175" cy="190" rx="5" ry="3.5" fill="rgba(255,255,255,0.4)" />
+
+                <!-- MOUTH - SLEEPING (small curve) -->
+                <path class="bear-mouth-sleep" d="M170 215 Q180 222 190 215" stroke="#3D2B1F" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+                <!-- MOUTH - AWAKE (smile) -->
+                <path class="bear-mouth-awake" d="M165 210 Q180 230 195 210" stroke="#3D2B1F" stroke-width="3" fill="none" stroke-linecap="round" />
+
+                <!-- EYES - CLOSED (sleeping lines) -->
+                <path class="bear-eyes-closed" d="M152 170 Q160 178 168 170" stroke="#3D2B1F" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path class="bear-eyes-closed" d="M192 170 Q200 178 208 170" stroke="#3D2B1F" stroke-width="3" fill="none" stroke-linecap="round" />
+
+                <!-- EYES - OPEN -->
+                <circle class="bear-eyes-open" cx="160" cy="170" r="11" fill="#1A1A1A" />
+                <circle class="bear-eyes-open" cx="200" cy="170" r="11" fill="#1A1A1A" />
+                <!-- Eye highlights -->
+                <circle class="bear-eyes-open" cx="157" cy="166" r="4" fill="#FFFFFF" />
+                <circle class="bear-eyes-open" cx="197" cy="166" r="4" fill="#FFFFFF" />
+                <circle class="bear-eyes-open" cx="163" cy="172" r="2" fill="rgba(255,255,255,0.7)" />
+                <circle class="bear-eyes-open" cx="203" cy="172" r="2" fill="rgba(255,255,255,0.7)" />
+
+                <!-- Blush marks -->
+                <ellipse cx="138" cy="198" rx="14" ry="9" fill="#FFB4A2" opacity="0.6" />
+                <ellipse cx="222" cy="198" rx="14" ry="9" fill="#FFB4A2" opacity="0.6" />
+
+                <!-- LEFT PAW (resting) -->
+                <ellipse cx="115" cy="315" rx="30" ry="22" fill="#8B6914" stroke="#6B4F10" stroke-width="3" />
+                <!-- Paw pads -->
+                <ellipse cx="115" cy="320" rx="12" ry="8" fill="#C49A6C" opacity="0.7" />
+
+                <!-- RIGHT ARM WITH FLOWER (animated) -->
+                <g class="bear-arm">
+                    <!-- Arm -->
+                    <path d="M265 290 Q300 280 310 260 Q318 245 312 230" stroke="#6B4F10" stroke-width="3" fill="none" />
+                    <path d="M258 280 Q295 268 305 250 Q312 235 306 220" stroke="#8B6914" stroke-width="18" fill="none" stroke-linecap="round" />
+                    <!-- Paw at end of arm -->
+                    <ellipse cx="308" cy="222" rx="16" ry="13" fill="#8B6914" stroke="#6B4F10" stroke-width="2.5" />
+                    <!-- Paw pads -->
+                    <ellipse cx="308" cy="225" rx="7" ry="5" fill="#C49A6C" opacity="0.7" />
+
+                    <!-- FLOWER STEM -->
+                    <path d="M310 218 Q315 195 318 170 Q320 155 315 140" stroke="#5B8C3E" stroke-width="5" fill="none" stroke-linecap="round" />
+                    <!-- Stem leaf -->
+                    <path d="M316 185 Q330 178 335 185 Q330 192 316 185Z" fill="#7CB342" stroke="#5B8C3E" stroke-width="1.5" />
+
+                    <!-- FLOWER HEAD -->
+                    <!-- Petals -->
+                    <ellipse cx="315" cy="128" rx="10" ry="20" fill="#FF8FAB" opacity="0.9" transform="rotate(0 315 128)" />
+                    <ellipse cx="315" cy="128" rx="10" ry="20" fill="#FF8FAB" opacity="0.85" transform="rotate(45 315 128)" />
+                    <ellipse cx="315" cy="128" rx="10" ry="20" fill="#FF8FAB" opacity="0.9" transform="rotate(90 315 128)" />
+                    <ellipse cx="315" cy="128" rx="10" ry="20" fill="#FF8FAB" opacity="0.85" transform="rotate(135 315 128)" />
+                    <ellipse cx="315" cy="128" rx="9" ry="18" fill="#FF9BB8" opacity="0.8" transform="rotate(22.5 315 128)" />
+                    <ellipse cx="315" cy="128" rx="9" ry="18" fill="#FF9BB8" opacity="0.8" transform="rotate(67.5 315 128)" />
+                    <ellipse cx="315" cy="128" rx="9" ry="18" fill="#FF9BB8" opacity="0.8" transform="rotate(112.5 315 128)" />
+                    <ellipse cx="315" cy="128" rx="9" ry="18" fill="#FF9BB8" opacity="0.8" transform="rotate(157.5 315 128)" />
+                    <!-- Flower center -->
+                    <circle cx="315" cy="128" r="11" fill="#FFD700" stroke="#E6B800" stroke-width="1.5" />
+                    <!-- Center detail -->
+                    <circle cx="315" cy="128" r="5" fill="#FFE44D" />
+                    <!-- Small dots on center -->
+                    <circle cx="312" cy="125" r="1.5" fill="#E6A800" />
+                    <circle cx="318" cy="127" r="1.5" fill="#E6A800" />
+                    <circle cx="314" cy="131" r="1.5" fill="#E6A800" />
+                    <circle cx="317" cy="123" r="1.5" fill="#E6A800" />
+
+                    <!-- Flower glow -->
+                    <circle cx="315" cy="128" r="30" fill="rgba(255,215,0,0.25)" opacity="0" class="flower-glow">
+                        <animate attributeName="opacity" values="0;0.6;0" dur="2s" repeatCount="indefinite" begin="6s" />
+                        <animate attributeName="r" values="20;35;20" dur="2s" repeatCount="indefinite" begin="6s" />
+                    </circle>
+                </g>
+            </svg>
+        </div>
+
+        <!-- Replay Button -->
+        <button class="replay-btn" id="replayBtn" title="Tekrar izle" aria-label="Tekrar izle">
+            🔄
+        </button>
+    </div>
+
+    <script>
+        (function() {
+            const bearContainer = document.getElementById('bearContainer');
+            const speechBubble = document.getElementById('speechBubble');
+            const scene = document.getElementById('scene');
+            const replayBtn = document.getElementById('replayBtn');
+            const body = document.body;
+
+            // Timeline for the bear waking up
+            let timeline = [];
+            let isPlaying = false;
+
+            function buildTimeline() {
+                timeline = [
+                    { time: 0, action: () => {
+                            bearContainer.classList.remove('awake');
+                            speechBubble.classList.remove('show');
+                            body.classList.remove('awake');
+                        } },
+                    { time: 3500, action: () => {
+                            // Bear stretches - slight body movement
+                            bearContainer.style.animation = 'bearStretch 0.8s ease-out forwards';
+                            setTimeout(() => {
+                                bearContainer.style.animation = '';
+                                bearContainer.style.animation =
+                                    'bearBob 4s ease-in-out infinite 2s';
+                            }, 800);
+                        } },
+                    { time: 3800, action: () => {
+                            // Eyes open
+                            bearContainer.classList.add('awake');
+                        } },
+                    { time: 4500, action: () => {
+                            // Arm extends with flower - already triggered by class
+                            // But we add a little extra delay feel
+                        } },
+                    { time: 5300, action: () => {
+                            // Speech bubble appears
+                            speechBubble.classList.add('show');
+                        } },
+                    { time: 6000, action: () => {
+                            // Full morning mode
+                            body.classList.add('awake');
+                        } },
+                ];
+            }
+
+            function playSequence() {
+                if (isPlaying) return;
+                isPlaying = true;
+
+                // Reset states
+                bearContainer.classList.remove('awake');
+                speechBubble.classList.remove('show');
+                body.classList.remove('awake');
+                bearContainer.style.animation = '';
+
+                // Force reflow
+                void bearContainer.offsetWidth;
+
+                buildTimeline();
+
+                timeline.forEach(({ time, action }) => {
+                    setTimeout(() => {
+                        action();
+                        if (time === timeline[timeline.length - 1].time) {
+                            isPlaying = false;
+                        }
+                    }, time);
+                });
+
+                // Also restart zzz animation
+                const zzzs = document.querySelectorAll('.zzz');
+                zzzs.forEach((zzz, index) => {
+                    zzz.style.animation = 'none';
+                    void zzz.offsetWidth;
+                    zzz.style.animation =
+                        `zzzFloat 2.5s ease-out infinite ${index * 0.5}s, zzzFade 0.4s ease-out forwards 3.8s`;
+                });
+
+                // Restart sparkles
+                const sparkles = document.querySelectorAll('.sparkle');
+                sparkles.forEach((sparkle, index) => {
+                    sparkle.style.animation = 'none';
+                    void sparkle.offsetWidth;
+                    const baseDelay = 5.8 + index * 0.3;
+                    sparkle.style.animation = `sparkleBurst 2s ease-out infinite ${baseDelay}s`;
+                });
+
+                // Restart butterfly
+                const butterfly = document.querySelector('.butterfly');
+                if (butterfly) {
+                    butterfly.style.animation = 'none';
+                    void butterfly.offsetWidth;
+                    butterfly.style.animation =
+                        `butterflyFly 6s ease-in-out infinite 7s, butterflyAppear 1s ease-out forwards 7s`;
+                }
+
+                // Restart sun
+                const sun = document.querySelector('.sun');
+                if (sun) {
+                    sun.style.animation = 'none';
+                    void sun.offsetWidth;
+                    sun.style.animation = 'sunRise 5s ease-out 0.8s forwards';
+                }
+
+                // Restart clouds
+                const clouds = document.querySelectorAll('.cloud');
+                clouds.forEach((cloud, index) => {
+                    cloud.style.animation = 'none';
+                    void cloud.offsetWidth;
+                    cloud.style.animation =
+                        `cloudFloat 8s ease-in-out infinite ${index * 1.5}s, cloudAppear 4s ease-out forwards ${1.5 + index}s`;
+                });
+
+                // Restart grass
+                const grasses = document.querySelectorAll('.grass-tuft');
+                grasses.forEach((grass, index) => {
+                    grass.style.animation = 'none';
+                    void grass.offsetWidth;
+                    grass.style.animation = `grassSway 3s ease-in-out infinite ${index * 0.4}s`;
+                });
+            }
+
+            // Initial play
+            buildTimeline();
+            setTimeout(() => {
+                playSequence();
+            }, 500);
+
+            // Replay button
+            replayBtn.addEventListener('click', () => {
+                playSequence();
+            });
+
+            // Keyboard shortcut
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'r' || e.key === 'R') {
+                    playSequence();
+                }
+            });
+
+            // Add bear stretch keyframe dynamically
+            const styleSheet = document.createElement('style');
+            styleSheet.textContent = `
+                        @keyframes bearStretch {
+                            0% { transform: translateY(0) scaleY(1); }
+                            30% { transform: translateY(-12px) scaleY(1.08); }
+                            60% { transform: translateY(-6px) scaleY(1.04); }
+                            100% { transform: translateY(0) scaleY(1); }
+                        }
+                    `;
+            document.head.appendChild(styleSheet);
+
+            // Also handle reduced motion preferences
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (prefersReducedMotion.matches) {
+                document.querySelectorAll('*').forEach(el => {
+                    el.style.animationDuration = '0.01s';
+                    el.style.animationDelay = '0s';
+                    el.style.transitionDuration = '0.01s';
+                });
+                bearContainer.classList.add('awake');
+                speechBubble.classList.add('show');
+                body.classList.add('awake');
+            }
+        })();
+    </script>
+</body>
+</html>
